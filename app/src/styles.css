@@ -260,3 +260,19 @@ select {
 .room-book-btn {
   width: 100%;
 }
+
+.search-block {
+  margin-bottom: 20px;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+.search-error {
+  margin-top: 8px;
+}

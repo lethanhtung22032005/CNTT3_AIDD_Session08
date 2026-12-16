@@ -1,6 +1,42 @@
 import {useEffect, useState} from 'react';
 
+const SEARCH_DEFAULT = {date: '2026-12-14', startTime: '09:00', endTime: '10:00', people: '4'};
+
+function SearchBlock({onResults}) {
+  const [form, setForm] = useState(SEARCH_DEFAULT);
+  const [error, setError] = useState('');
+  const field = (name) => ({value: form[name], onChange: (event) => setForm({...form, [name]: event.target.value})});
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setError('');
+    const query = new URLSearchParams(form).toString();
+    const response = await fetch(`/api/rooms/available?${query}`);
+    const result = await response.json();
+    if (!response.ok) {
+      setError(result.error);
+      onResults(null);
+      return;
+    }
+    onResults(result, form);
+  };
+
+  return (
+    <section className="search-block" aria-label="Tìm phòng trống">
+      <form className="search-form" onSubmit={submit}>
+        <label>Ngày <input type="date" {...field('date')} /></label>
+        <label>Từ <input type="time" {...field('startTime')} /></label>
+        <label>Đến <input type="time" {...field('endTime')} /></label>
+        <label>Số người <input type="number" {...field('people')} /></label>
+        <button type="submit" className="btn-primary">Tìm phòng trống</button>
+      </form>
+      {error && <p className="error-text search-error">{error}</p>}
+    </section>
+  );
+}
+
 export default function Rooms({onBookRoom}) {
+  const [searchResult, setSearchResult] = useState(null);
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -46,6 +82,8 @@ export default function Rooms({onBookRoom}) {
   }
 
   return (
+    <>
+    <SearchBlock onResults={(result) => setSearchResult(result)} />
     <section aria-label="Danh sách phòng họp">
       <p className="rooms-subtitle">Chọn phòng họp phù hợp và đặt lịch nhanh chóng</p>
       <div className="room-grid">
@@ -66,5 +104,6 @@ export default function Rooms({onBookRoom}) {
         ))}
       </div>
     </section>
+    </>
   );
 }
