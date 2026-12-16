@@ -83,7 +83,26 @@ export default function Rooms({onBookRoom}) {
 
   return (
     <>
-    <SearchBlock onResults={(result) => setSearchResult(result)} />
+    <SearchBlock onResults={(result, query) => setSearchResult(result ? {rooms: result, query} : null)} />
+    {searchResult && (
+      <section className="search-results" aria-label="Kết quả tìm phòng">
+        {searchResult.rooms.length === 0 ? (
+          <p className="empty-state">Không còn phòng phù hợp</p>
+        ) : (
+          <div className="room-grid">
+            {searchResult.rooms.map((room) => (
+              <article key={room.id} className="room-card result-card">
+                <div className="room-card-info">
+                  <h2 className="room-name">{room.name}</h2>
+                  <p className="room-capacity">Sức chứa: {room.capacity} người</p>
+                </div>
+                <button type="button" className="btn-primary room-book-btn">Đặt phòng này</button>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    )}
     <section aria-label="Danh sách phòng họp">
       <p className="rooms-subtitle">Chọn phòng họp phù hợp và đặt lịch nhanh chóng</p>
       <div className="room-grid">

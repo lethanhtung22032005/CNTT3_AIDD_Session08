@@ -276,3 +276,7 @@ select {
 .search-error {
   margin-top: 8px;
 }
+
+.search-results {
+  margin-bottom: 20px;
+}
