@@ -1,8 +1,8 @@
 # Nhật ký bản 0.1
 
-Link chạy: (chưa có — chờ tạo tài khoản Render và deploy theo docs/deploy.md)
-Dịch vụ dùng: Render, gói Free (dự kiến)
-Commit gắn tag v0.1: (chưa đặt — đặt sau khi deploy xong)
+Link chạy: https://cntt3-aidd-session08.onrender.com
+Dịch vụ dùng: Render, gói Free (Web Service, Node 22, Root Directory `app`, vùng Oregon)
+Commit gắn tag v0.1: ac03b26 (đúng commit Render đã build và chạy)
 
 ## Từng task trong plan
 
@@ -19,10 +19,10 @@ Commit gắn tag v0.1: (chưa đặt — đặt sau khi deploy xong)
 
 | Tiêu chí | Ở máy | Trên mạng |
 |---|---|---|
-| 1. 14/12 09:00-10:00, 4 người: không thấy Phòng Sen | Đạt (Trúc, Mai) — evidence/tc1-09-10-4-nguoi.png | Chưa kiểm |
-| 2. 14/12 10:00-11:00, 4 người: thấy cả ba phòng | Đạt — evidence/tc2-10-11-4-nguoi.png | Chưa kiểm |
-| 3. 8 người: không thấy Phòng Sen | Đạt (Trúc, Mai) — evidence/tc3-8-nguoi.png | Chưa kiểm |
-| 4. Giờ kết thúc không sau giờ bắt đầu: báo lỗi | Đạt — evidence/tc4-gio-ket-thuc-sai.png | Chưa kiểm |
+| 1. 14/12 09:00-10:00, 4 người: không thấy Phòng Sen | Đạt (Trúc, Mai) — evidence/tc1-09-10-4-nguoi.png | Đạt (Trúc, Mai) — evidence/online-tc1.png |
+| 2. 14/12 10:00-11:00, 4 người: thấy cả ba phòng | Đạt — evidence/tc2-10-11-4-nguoi.png | Đạt (cả ba phòng) — evidence/online-tc2.png |
+| 3. 8 người: không thấy Phòng Sen | Đạt (Trúc, Mai) — evidence/tc3-8-nguoi.png | Đạt (Trúc, Mai) — evidence/online-tc3.png |
+| 4. Giờ kết thúc không sau giờ bắt đầu: báo lỗi | Đạt — evidence/tc4-gio-ket-thuc-sai.png | Đạt (báo lỗi, không có thẻ kết quả) — evidence/online-tc4.png |
 
 ## Cách quay lại bản trước
 Xem docs/deploy.md: Render → Events/Deploys → Rollback về bản trước; hoặc `git revert` rồi push.
@@ -30,3 +30,9 @@ Xem docs/deploy.md: Render → Events/Deploys → Rollback về bản trước; 
 ## Giới hạn người dùng thử cần biết
 - Gói Free ngủ sau 15 phút không truy cập; bật lại mất khoảng một phút.
 - Dữ liệu SQLite mất khi ngủ, khởi động lại hay deploy lại; ứng dụng quay về dữ liệu mẫu (3 phòng, 3 lịch). Lịch đã đặt có thể biến mất.
+
+## Kiểm trên mạng: ghi chú
+- Kiểm bằng trình duyệt tự động trên https://cntt3-aidd-session08.onrender.com : 4/4 tiêu chí đạt, dữ liệu mẫu đúng.
+- Khung 390x844 (giả lập điện thoại): tìm 10:00-11:00, 4 người thấy 3 phòng, không tràn ngang (evidence/online-mobile-390.png).
+- CHƯA kiểm bằng điện thoại thật: người nộp cần mở link bằng điện thoại và chạy lại TC1, TC2 rồi ghi vào đây.
+- Quy trình deploy: tạo Web Service từ repo public, điền theo docs/deploy.md. Render không tự deploy lại khi push; muốn cập nhật thì Manual Deploy.
