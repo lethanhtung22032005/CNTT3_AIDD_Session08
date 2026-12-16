@@ -34,5 +34,9 @@ Xem docs/deploy.md: Render → Events/Deploys → Rollback về bản trước; 
 ## Kiểm trên mạng: ghi chú
 - Kiểm bằng trình duyệt tự động trên https://cntt3-aidd-session08.onrender.com : 4/4 tiêu chí đạt, dữ liệu mẫu đúng.
 - Khung 390x844 (giả lập điện thoại): tìm 10:00-11:00, 4 người thấy 3 phòng, không tràn ngang (evidence/online-mobile-390.png).
-- CHƯA kiểm bằng điện thoại thật: người nộp cần mở link bằng điện thoại và chạy lại TC1, TC2 rồi ghi vào đây.
+- Điện thoại thật (iPhone, 12:47-12:48 ngày 16/12/2026), mở link trên mạng:
+  - TC1 (14/12, 09:00-10:00, 4 người): kết quả chỉ có Phòng Trúc, Phòng Mai, không có Phòng Sen. ĐẠT (evidence/phone-tc1-09-10.jpg).
+  - TC2 (14/12, 10:00-11:00, 4 người): kết quả có cả Phòng Sen, Trúc, Mai. ĐẠT (evidence/phone-tc2-10-11.jpg).
+- Nhận xét giao diện điện thoại: ô "Đến" sát mép phải khối tìm, chưa gọn nhưng không ảnh hưởng kết quả; để lại cho bản sau.
+- Trước đó trên điện thoại có đặt thử một lịch "phòng lọ" (Phòng Trúc, 16/12); dữ liệu này mất khi service ngủ, không ảnh hưởng tiêu chí (tìm ngày 14/12).
 - Quy trình deploy: tạo Web Service từ repo public, điền theo docs/deploy.md. Render không tự deploy lại khi push; muốn cập nhật thì Manual Deploy.
