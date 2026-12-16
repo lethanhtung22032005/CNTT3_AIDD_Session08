@@ -1,5 +1,32 @@
 import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {extname, join, normalize} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {db} from './db.js';
+
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8'};
+
+const sendStatic = async (response, pathname) => {
+  const safe = normalize(decodeURIComponent(pathname)).replace(/^([/\\]|\.\.)+/g, '');
+  let file = join(DIST, safe || 'index.html');
+  if (!file.startsWith(DIST)) file = join(DIST, 'index.html');
+  let data;
+  try {
+    data = await readFile(file);
+  } catch {
+    file = join(DIST, 'index.html');
+    try {
+      data = await readFile(file);
+    } catch {
+      return send(response, 404, {error: 'Chưa build giao diện. Chạy npm run build.'});
+    }
+  }
+  response.writeHead(200, {'content-type': MIME[extname(file)] || 'application/octet-stream'});
+  response.end(data);
+};
+
+const PORT = Number(process.env.PORT) || 5191;
 
 const send = (response, status, body) => {
   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
@@ -131,5 +158,7 @@ createServer(async (request, response) => {
     const booking = db.prepare(`${BOOKING_SELECT} WHERE b.id = ?`).get(newId);
     return send(response, 200, {ok: true, booking});
   }
+  if (url.pathname.startsWith('/api/')) return send(response, 404, {error: 'Không tìm thấy'});
+  if (request.method === 'GET' || request.method === 'HEAD') return sendStatic(response, url.pathname);
   return send(response, 404, {error: 'Không tìm thấy'});
-}).listen(5191, () => console.log('API: http://localhost:5191'));
+}).listen(PORT, () => console.log(`Server: http://localhost:${PORT}`));

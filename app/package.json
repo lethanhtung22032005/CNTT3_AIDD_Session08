@@ -1,11 +1,13 @@
 {
   "name": "meeting-room-booking",
   "private": true,
+  "engines": {"node": ">=22.13"},
   "type": "module",
   "scripts": {
     "server": "node server/index.js",
     "dev": "vite --port 5190 --strictPort",
     "build": "vite build",
+    "start": "node server/index.js",
     "show:bookings": "node server/show-bookings.js"
   },
   "dependencies": {"react": "19.1.1", "react-dom": "19.1.1"},
