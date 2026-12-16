@@ -24,6 +24,27 @@ createServer(async (request, response) => {
   if (request.method === 'GET' && url.pathname === '/api/rooms') {
     return send(response, 200, db.prepare('SELECT * FROM rooms').all());
   }
+  if (request.method === 'GET' && url.pathname === '/api/rooms/available') {
+    const date = url.searchParams.get('date');
+    const startTime = url.searchParams.get('startTime');
+    const endTime = url.searchParams.get('endTime');
+    const peopleRaw = url.searchParams.get('people');
+    if (!date || !startTime || !endTime || !peopleRaw) {
+      return send(response, 400, {error: 'Vui lòng nhập đủ ngày, giờ và số người.'});
+    }
+    if (!/^\d+$/.test(peopleRaw) || Number(peopleRaw) < 1) {
+      return send(response, 400, {error: 'Số người phải là số nguyên từ 1 trở lên.'});
+    }
+    if (endTime <= startTime) {
+      return send(response, 400, {error: 'Giờ kết thúc phải sau giờ bắt đầu.'});
+    }
+    const rooms = db
+      .prepare(`SELECT * FROM rooms r WHERE r.capacity >= ? AND NOT EXISTS (
+        SELECT 1 FROM bookings b WHERE b.room_id = r.id AND b.date = ? AND b.cancelled_at IS NULL
+          AND b.start_time < ? AND b.end_time > ?) ORDER BY r.id`)
+      .all(Number(peopleRaw), date, endTime, startTime);
+    return send(response, 200, rooms);
+  }
   if (request.method === 'GET' && url.pathname === '/api/bookings') {
     const owner = url.searchParams.get('owner');
     const baseQuery = `${BOOKING_SELECT} WHERE b.cancelled_at IS NULL`;
