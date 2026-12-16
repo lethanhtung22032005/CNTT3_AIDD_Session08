@@ -2,9 +2,9 @@ import {useEffect, useState} from 'react';
 
 const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
 
-export default function BookingForm({initialRoomId}) {
+export default function BookingForm({initialRoomId, initialSearch}) {
   const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState({...empty, roomId: initialRoomId ? String(initialRoomId) : empty.roomId});
+  const [form, setForm] = useState({...empty, ...initialSearch, roomId: initialRoomId ? String(initialRoomId) : empty.roomId});
   const [message, setMessage] = useState('');
 
   useEffect(() => {

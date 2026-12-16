@@ -96,7 +96,13 @@ export default function Rooms({onBookRoom}) {
                   <h2 className="room-name">{room.name}</h2>
                   <p className="room-capacity">Sức chứa: {room.capacity} người</p>
                 </div>
-                <button type="button" className="btn-primary room-book-btn">Đặt phòng này</button>
+                <button
+                  type="button"
+                  className="btn-primary room-book-btn"
+                  onClick={() => onBookRoom(room.id, searchResult.query)}
+                >
+                  Đặt phòng này
+                </button>
               </article>
             ))}
           </div>

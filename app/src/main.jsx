@@ -15,8 +15,11 @@ function App() {
   const [screen, setScreen] = useState('rooms');
   const [selectedRoomId, setSelectedRoomId] = useState(null);
 
-  const handleBookRoom = (roomId) => {
+  const [prefill, setPrefill] = useState(null);
+
+  const handleBookRoom = (roomId, search) => {
     setSelectedRoomId(roomId ?? null);
+    setPrefill(search ? {date: search.date, startTime: search.startTime, endTime: search.endTime} : null);
     setScreen('book');
   };
 
@@ -49,7 +52,7 @@ function App() {
         </nav>
       </header>
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
-      {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} />}
+      {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} initialSearch={prefill} />}
       {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom()} />}
     </main>
   );
